@@ -1,0 +1,16 @@
+
+global state
+
+def search for moves:
+    moves = []
+    while True:
+        for pile in state:
+            for card in state:
+                statement, condition = look_at_card(card)
+                if statement = True
+                    moves.append(condition)
+    if len(moves) > 0:
+        random_move = random.randint(len(moves))
+        state = condition
+    else:
+        return

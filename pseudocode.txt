@@ -1,0 +1,90 @@
+here's my logical pseudocode
+
+visited_states = []
+winnable = False
+
+starting_state = [[1],[2],[3],[4],[5],[6],[7],[0],[0],[0],[0],[24]]
+
+dfs(starting_state, 0)
+
+def dfs(state, moves) {
+    if state in visited_states:
+        return
+    visited_states.append(state)
+
+    current_state = state
+
+    if len(state[7]) == 13 and len(state[8]) == 13 and len(state[9]) == 13 and len(state[10]) == 13:
+        winnable = True
+        return
+
+    # look at cards in tableau
+    for i in range(0, 7):
+        for j in range (len(state[i])):
+            if [i][j].flipped:
+                continue
+            lookat_card(i, j, state, moves)
+            state = current_state
+
+    # look at cards in waste
+    for j in range(len(state[11])):
+        lookat_card(11, j, state, moves)
+        state = current_state
+
+    # look at cards in foundations
+    for i in range(7, 11):
+        if len(i) > 0:
+        lookat_card(i, -1, state, moves)
+        state = current_state
+}
+
+def lookat_card(pile, card, state, moves) {
+
+current_state = state
+
+# move to foundation
+for i in range (7, 11):
+    if i == pile:
+        continue
+    elif len(state[i]) == 0 and state[pile][card].value == 1 and (pile < 7 or pile > 10):
+        state[i].append(state[pile][card])
+        state[pile].pop(card)
+        dfs(state, moves+1)
+        state = current_state
+    elif state[i][j].suit == state[pile][card].suit and state[i][j].value == state[pile][card].value - 1:
+        state[i].append(state[pile][card])
+        state[pile].pop(card)
+        dfs(state, moves+1)
+        state = current_state
+
+# move to tableau
+for i in range (0, 6):
+    if i == pile:
+        continue
+    elif len(state[i]) == 0 and state[pile][card].value == 13 and card != 0:
+        if 7 <= pile <= 11:
+            state[i].append(state[pile][card])
+            state[pile].pop(card)
+            dfs(state, moves+1)
+            state = current_state
+        else:
+            move_list = []
+            for k in range(card, len(state[pile])):
+                move_list.append(state[pile])
+            state[i].extend(move_list)
+            dfs(state, moves+1)
+            state = current_state
+    elif state[i][-1].color != state[pile][card] and state[i][-1].value == state[pile][card].value + 1:
+        if 7 <= pile <= 11:
+            state[i].append(state[pile][card])
+            state[pile].pop(card)
+            dfs(state, moves+1)
+            state = current_state
+        else:
+            move_list = []
+            for k in range(card, len(state[pile])):
+                move_list.append(state[pile])
+            state[i].extend(move_list)
+            dfs(state, moves+1)
+            state = current_state
+}

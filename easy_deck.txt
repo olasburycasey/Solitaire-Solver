@@ -1,0 +1,8 @@
+Ah
+2d 3h
+4d 5h 6d
+7h 8d 9h 10d
+Jh Qh Kh Ad 2h
+3d 4h 5d 6h 7d 8h
+9d 10h Jd Qd Kd Ac 2s
+3c 4s 5c 6s 7c 8s 9c 10s Js Qc Kc As 2c 3s 4c 5s 6c 7s 8c 9s 10c Jc Qs Ks
